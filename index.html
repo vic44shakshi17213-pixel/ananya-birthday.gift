@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Ananya 💖</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ffe4ec, #fff4f8, #fff9fc);
+      overflow-x: hidden;
+      color: #5a3d4a;
+      position: relative;
+    }
+
+    .bg-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -30px;
+      font-size: 18px;
+      opacity: 0.35;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.8);
+        opacity: 0;
+      }
+      20% { opacity: 0.6; }
+      100% {
+        transform: translateY(-115vh) scale(1.4);
+        opacity: 0;
+      }
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 430px;
+      margin: 20px auto;
+      padding: 16px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.78);
+      backdrop-filter: blur(12px);
+      border-radius: 28px;
+      padding: 22px 18px;
+      box-shadow: 0 12px 30px rgba(255, 105, 180, 0.14);
+      border: 1px solid rgba(255,255,255,0.9);
+      text-align: center;
+      animation: fadeIn 1s ease;
+    }
+
+    .badge {
+      display: inline-block;
+      background: white;
+      color: #ff4f81;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 12px rgba(255, 79, 129, 0.12);
+    }
+
+    h1 {
+      font-size: 2rem;
+      color: #ff4f81;
+      margin-bottom: 8px;
+    }
+
+    .sub {
+      font-size: 0.98rem;
+      color: #7a5563;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .photo-frame {
+      width: 185px;
+      height: 185px;
+      margin: 0 auto 16px;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 4px solid rgba(255,255,255,0.95);
+      box-shadow: 0 10px 24px rgba(255, 79, 129, 0.16);
+      background: #fff;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .typing {
+      min-height: 52px;
+      font-size: 1rem;
+      color: #6b4a57;
+      font-weight: 500;
+      margin: 10px 0 18px;
+      line-height: 1.6;
+    }
+
+    .btns {
+      display: grid;
+      gap: 10px;
+    }
+
+    button {
+      border: none;
+      padding: 13px 16px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #ff6b9a, #ff8fb1);
+      color: white;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(255, 79, 129, 0.2);
+      transition: 0.25s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px) scale(1.02);
+    }
+
+    .secondary {
+      background: white;
+      color: #ff4f81;
+      border: 1px solid #ffd3df;
+    }
+
+    .surprise {
+      display: none;
+      margin-top: 14px;
+      padding: 15px;
+      border-radius: 18px;
+      background: #fff8fb;
+      border: 1px solid #ffd8e4;
+      color: #6d4d59;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      animation: pop 0.45s ease;
+    }
+
+    .gift-grid {
+      display: none;
+      margin-top: 14px;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      animation: fadeIn 0.6s ease;
+    }
+
+    .gift-card {
+      background: rgba(255,255,255,0.9);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: 0 6px 14px rgba(255, 79, 129, 0.08);
+      color: #7a5563;
+      font-size: 0.93rem;
+    }
+
+    .wish-box {
+      margin-top: 16px;
+      background: #fff;
+      border-radius: 18px;
+      padding: 14px;
+      font-weight: 700;
+      color: #ff4f81;
+      box-shadow: 0 6px 14px rgba(255, 79, 129, 0.08);
+    }
+
+    .footer {
+      margin-top: 16px;
+      font-size: 0.84rem;
+      color: #8b6b77;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(80, 40, 60, 0.35);
+      z-index: 99;
+      justify-content: center;
+      align-items: center;
+      padding: 18px;
+    }
+
+    .modal-content {
+      width: 100%;
+      max-width: 390px;
+      background: white;
+      border-radius: 24px;
+      padding: 22px 18px;
+      box-shadow: 0 14px 40px rgba(0,0,0,0.15);
+      text-align: center;
+      animation: pop 0.35s ease;
+    }
+
+    .modal-content h2 {
+      color: #ff4f81;
+      margin-bottom: 10px;
+    }
+
+    .modal-content p {
+      color: #6d4d59;
+      line-height: 1.8;
+      font-size: 0.96rem;
+      margin-bottom: 16px;
+    }
+
+    .close-btn {
+      width: 100%;
+      background: #ff4f81;
+      color: white;
+    }
+
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      top: -10px;
+      z-index: 999;
+      opacity: 0.9;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 1;
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pop {
+      from { opacity: 0; transform: scale(0.93); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-hearts" id="bgHearts"></div>
+
+  <div class="container">
+    <div class="card">
+      <div class="badge">For the birthday girl, Ananya 💌</div>
+
+      <div class="photo-frame">
+        <!-- Replace this with Ananya's photo -->
+        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800&q=80" alt="Ananya Photo">
+      </div>
+
+      <h1>Happy Birthday, Ananya 🎂💖</h1>
+
+      <p class="sub">
+        Today belongs to the cutest, sweetest, and slightly too-dramatic girl I know 😌✨
+      </p>
+
+      <div class="typing" id="typingText"></div>
+
+      <div class="btns">
+        <button onclick="showFirstSurprise()">Open First Surprise 🎁</button>
+        <button class="secondary" onclick="showGiftCards()">Unlock More Surprises 🌸</button>
+        <button onclick="openLetter()">Open My Secret Letter 💌</button>
+        <button class="secondary" onclick="playMusic()">Tap for Music 🎵</button>
+      </div>
+
+      <div class="surprise" id="firstSurprise">
+        Happy Birthday to my favorite person to tease 😌💖  
+        Life feels softer, happier, and way more fun with you in it... even when you act like a tiny drama queen sometimes 😏
+      </div>
+
+      <div class="gift-grid" id="giftGrid">
+        <div class="gift-card">🌷 You make random days feel special.</div>
+        <div class="gift-card">✨ You look cute... even when you're angry.</div>
+        <div class="gift-card">💖 I still like you, despite the attitude.</div>
+      </div>
+
+      <div class="wish-box" id="wishBox">
+        Loading your special birthday line... 💫
+      </div>
+
+      <div class="footer">
+        Made with love, teasing, and suspiciously high effort for one girl 💗
+      </div>
+    </div>
+  </div>
+
+  <!-- Music (Replace with your own mp3 link if you want) -->
+  <audio id="birthdaySong">
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Secret Letter Modal -->
+  <div class="modal" id="letterModal">
+    <div class="modal-content">
+      <h2>For You, Ananya 💖</h2>
+      <p>
+        Happy Birthday, baby.  
+        You’re honestly one of the prettiest parts of my life... even if you act a little too cute and dramatic sometimes 😌  
+        Being with you means random smiles, endless teasing, and way too many moments that somehow become special just because it’s you.  
+        I hope your day is as beautiful, fun, and unforgettable as you are... and yes, today I’ll be extra nice to you, so enjoy it while it lasts 😏🎂✨
+      </p>
+      <button class="close-btn" onclick="closeLetter()">Close Letter</button>
+    </div>
+  </div>
+
+  <script>
+    // Floating hearts
+    const bgHearts = document.getElementById("bgHearts");
+    const heartSymbols = ["❤", "💖", "💕", "💗", "💞"];
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerText = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (Math.random() * 18 + 14) + "px";
+      heart.style.animationDuration = (Math.random() * 5 + 5) + "s";
+      bgHearts.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 10000);
+    }
+
+    setInterval(createHeart, 450);
+
+    // Typing text
+    const text = "A beautiful day for my beautiful girl 💖";
+    const typingText = document.getElementById("typingText");
+    let i = 0;
+
+    function typeText() {
+      if (i < text.length) {
+        typingText.innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeText, 55);
+      }
+    }
+    typeText();
+
+    // Surprise
+    function showFirstSurprise() {
+      document.getElementById("firstSurprise").style.display = "block";
+      launchConfetti();
+    }
+
+    function showGiftCards() {
+      document.getElementById("giftGrid").style.display = "grid";
+    }
+
+    // Modal
+    function openLetter() {
+      document.getElementById("letterModal").style.display = "flex";
+      launchConfetti();
+    }
+
+    function closeLetter() {
+      document.getElementById("letterModal").style.display = "none";
+    }
+
+    // Music
+    function playMusic() {
+      const song = document.getElementById("birthdaySong");
+      song.play();
+      alert("Music started 🎵");
+    }
+
+    // Rotating wish box
+    const wishLines = [
+      "You deserve all the love, laughter, and cake today 🎂💖",
+      "May your smile stay bright and your mood stay less dramatic 😌✨",
+      "I hope this year gives you beautiful memories and endless happiness 🌸",
+      "Still my favorite girl... even when you pretend to be mad 💕"
+    ];
+
+    let wishIndex = 0;
+    const wishBox = document.getElementById("wishBox");
+
+    function rotateWishes() {
+      wishBox.innerText = wishLines[wishIndex];
+      wishIndex = (wishIndex + 1) % wishLines.length;
+    }
+
+    rotateWishes();
+    setInterval(rotateWishes, 2800);
+
+    // Confetti
+    function launchConfetti() {
+      for (let i = 0; i < 40; i++) {
+        const confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.background = `hsl(${Math.random() * 360}, 100%, 75%)`;
+        confetti.style.width = Math.random() * 8 + 6 + "px";
+        confetti.style.height = Math.random() * 8 + 6 + "px";
+        confetti.style.animationDuration = (Math.random() * 2 + 2) + "s";
+        document.body.appendChild(confetti);
+
+        setTimeout(() => {
+          confetti.remove();
+        }, 4000);
+      }
+    }
+
+    // Close modal when clicking outside
+    window.onclick = function(e) {
+      const modal = document.getElementById("letterModal");
+      if (e.target === modal) {
+        modal.style.display = "none";
+      }
+    }
+  </script>
+</body>
+</html>
